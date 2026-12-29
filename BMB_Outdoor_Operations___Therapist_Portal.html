@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMB | Beauty Mums &amp; Babies — Outdoor Operations</title>
+  <style>
+    :root {
+      --bg: #fdf8f5;
+      --surface: #ffffff;
+      --blush: #f7ebe6;
+      --border: #e8d5ce;
+      --accent: #c98a7c;
+      --accent-hover: #b5776a;
+      --text: #3a2d28;
+      --muted: #7d6860;
+      --green-bg: #ecfdf5;
+      --green-text: #047857;
+      --green-border: #a7f3d0;
+      --amber-bg: #fffbeb;
+      --amber-text: #b45309;
+      --amber-border: #fde68a;
+      --blue-bg: #f0f9ff;
+      --blue-text: #0369a1;
+      --blue-border: #bae6fd;
+      --rose-bg: #fff1f2;
+      --rose-text: #be123c;
+      --rose-border: #fecdd3;
+      --stone-bg: #f5f5f4;
+      --stone-text: #57534e;
+      --stone-border: #d6d3d1;
+      --shadow: 0 1px 3px rgba(58, 45, 40, 0.05);
+      --shadow-lg: 0 16px 38px rgba(58, 45, 40, 0.14);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+    }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+
+    /* ================= APP SHELLS ================= */
+    .app-shell { display: none; min-height: 100vh; flex-direction: column; width: 100%; }
+    .app-shell.active { display: flex; }
+
+    /* TWO-TIER STICKY TOP HEADER (NO SIDEBAR) */
+    .top-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+      box-shadow: 0 1px 2px rgba(58, 45, 40, 0.03);
+    }
+    .header-tier-1 {
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--blush);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--accent-hover);
+      flex-shrink: 0;
+    }
+    .brand-name { font-size: 15px; font-weight: 700; line-height: 1.2; color: var(--text); white-space: nowrap; }
+    .brand-meta { font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .search-input {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 13px;
+      width: 240px;
+      max-width: 100%;
+      color: var(--text);
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(201, 138, 124, 0.18);
+    }
+
+    .header-tier-2 {
+      border-top: 1px solid #f2e6e1;
+      background: #fdfbf9;
+      width: 100%;
+    }
+    .top-nav {
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+    .nav-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 14px;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .nav-tab:hover { color: var(--text); background: #faf2ee; }
+    .nav-tab.active {
+      color: var(--accent-hover);
+      border-bottom-color: var(--accent);
+      font-weight: 700;
+      background: var(--surface);
+    }
+    .nav-count {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .nav-tab.active .nav-count {
+      background: var(--blush);
+      color: var(--accent-hover);
+      border-color: var(--accent);
+    }
+
+    .page-main {
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+      box-sizing: border-box;
+    }
+    .admin-view { display: none; width: 100%; }
+    .admin-view.active { display: block; }
+
+    /* STANDALONE THERAPIST PORTAL LAYOUT */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+      width: 100%;
+    }
+    @media (max-width: 1024px) {
+      .portal-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .header-tier-1, .top-nav, .page-main { padding-left: 14px; padding-right: 14px; }
+      .search-input { width: 100%; }
+    }
+
+    /* ================= SHARED UI ================= */
+    .stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      width: 100%;
+    }
+    .card-tight { padding: 14px 16px; }
+    .card-amber { border-color: #f59e0b; background: #fffdf7; }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .card-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--text); }
+    .card-subtitle { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+
+    .grid { display: grid; gap: 16px; width: 100%; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-dash { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; }
+    .grid-stock-teams { grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); }
+    @media (max-width: 1120px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-dash { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 1000px) {
+      .grid-stock-teams { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* KPI Cards */
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .kpi-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .kpi-value { font-size: 28px; font-weight: 700; margin-top: 6px; color: var(--text); line-height: 1.1; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 5px; }
+    .text-green { color: var(--green-text); }
+    .text-amber { color: var(--amber-text); }
+    .text-blue { color: var(--blue-text); }
+    .text-rose { color: var(--rose-text); }
+    .text-muted { color: var(--muted); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--blush); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-green { background: #059669; border-color: #059669; color: #fff; }
+    .btn-green:hover { background: #047857; }
+    .btn-danger { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text); }
+    .btn-danger:hover { background: #ffe4e6; }
+    .btn-sm { padding: 5px 10px; font-size: 11px; border-radius: 8px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    /* Pills & Badges */
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pill:hover { color: var(--text); }
+    .pill.active { background: var(--blush); border-color: var(--accent); color: var(--text); font-weight: 700; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--stone-border);
+      background: var(--stone-bg);
+      color: var(--stone-text);
+      white-space: nowrap;
+    }
+    .badge-green { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); }
+    .badge-amber { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+    .badge-blue { background: var(--blue-bg); border-color: var(--blue-border); color: var(--blue-text); }
+    .badge-rose { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text); }
+    .badge-blush { background: var(--blush); border-color: var(--border); color: var(--accent-hover); }
+    .badge-btn { cursor: pointer; }
+    .badge-btn:hover { opacity: 0.85; }
+
+    /* Tables — zero horizontal clipping */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card .table-wrap {
+      border-radius: 12px;
+      box-shadow: none;
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    table.tbl-wide { min-width: 780px; }
+    table.tbl-med { min-width: 560px; }
+    table.tbl-compact { min-width: 440px; }
+    thead th {
+      background: #faf3ef;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f2e6e1;
+      font-size: 13px;
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #fdfaf8; }
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+    .cell-actions { display: flex; flex-wrap: nowrap; gap: 6px; justify-content: flex-end; align-items: center; }
+
+    /* Alerts & Activity Log */
+    .alert-box {
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .alert-amber { background: var(--amber-bg); border-color: var(--amber-border); }
+    .alert-green { background: var(--green-bg); border-color: var(--green-border); }
+    .alert-item {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(58, 45, 40, 0.08);
+      border-radius: 9px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .log-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f2e6e1;
+      font-size: 12px;
+    }
+    .log-item:last-child { border-bottom: none; }
+    .log-dot { width: 8px; height: 8px; border-radius: 999px; margin-top: 4px; flex-shrink: 0; }
+    .log-time { color: var(--muted); font-size: 11px; white-space: nowrap; margin-left: auto; }
+
+    /* Calendar */
+    .cal-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--muted); align-items: center; }
+    .cal-dot { display: inline-block; width: 9px; height: 9px; border-radius: 999px; margin-right: 4px; vertical-align: middle; }
+    .cal-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); }
+    .cal-month-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(120px, 1fr));
+      min-width: 840px;
+    }
+    .cal-dow {
+      background: #faf3ef;
+      padding: 9px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .cal-cell {
+      min-height: 108px;
+      padding: 7px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      background: var(--surface);
+    }
+    .cal-cell:hover { background: #fdf6f2; }
+    .cal-cell.other-month { background: #fbf8f6; opacity: 0.55; }
+    .cal-cell.is-today { background: #fff7f3; }
+    .cal-day-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; }
+    .cal-today-num {
+      background: var(--accent);
+      color: #fff;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .cal-event {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 4px 6px;
+      border-radius: 7px;
+      border: 1px solid var(--blue-border);
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      font-size: 11px;
+      line-height: 1.25;
+      cursor: pointer;
+    }
+    .cal-event.ev-green { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); }
+    .cal-event.ev-amber { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+    .cal-event.ev-slate { background: var(--stone-bg); border-color: var(--stone-border); color: var(--stone-text); }
+    .cal-event.ev-rose { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text); }
+    .cal-event-title { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cal-event-meta { font-size: 10px; opacity: 0.9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .res-table { width: 100%; border-collapse: collapse; min-width: 960px; table-layout: fixed; }
+    .res-table th { background: #faf3ef; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); padding: 10px 8px; font-size: 11px; font-weight: 700; color: var(--muted); text-align: center; }
+    .res-table th.res-col-head { width: 195px; text-align: left; padding-left: 14px; }
+    .res-table th.is-today-col { background: #f8e8e2; color: var(--accent-hover); }
+    .res-table td { border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); padding: 8px; vertical-align: top; }
+    .res-table td:last-child, .res-table th:last-child { border-right: none; }
+    .res-table tr:last-child td { border-bottom: none; }
+    .res-table td.res-therapist { background: #fdfaf8; padding: 12px 14px; }
+    .res-cell-inner { min-height: 86px; display: flex; flex-direction: column; gap: 5px; cursor: pointer; }
+    .res-empty { flex: 1; border: 1px dashed #e5d2ca; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #a6958f; min-height: 34px; }
+    .res-cell-inner:hover .res-empty { background: var(--blush); border-color: var(--accent); color: var(--accent-hover); }
+    .conflict-banner { background: var(--rose-bg); border: 1px solid var(--rose-border); color: var(--rose-text); font-size: 10px; font-weight: 700; padding: 3px 6px; border-radius: 6px; text-align: center; }
+
+    /* Mini Schedule Strip (Therapist Portal) */
+    .mini-week-list { display: flex; flex-direction: column; gap: 6px; }
+    .mini-day-row { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: #fdfaf8; }
+    .mini-day-row.is-today { border-color: var(--accent); background: #fff7f3; }
+    .mini-day-label { width: 58px; flex-shrink: 0; font-size: 11px; font-weight: 700; color: var(--muted); }
+    .mini-day-row.is-today .mini-day-label { color: var(--accent-hover); }
+    .mini-day-events { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+
+    /* Forms & Checklists */
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .form-full { grid-column: 1 / -1; }
+    @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fdfaf8;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(201, 138, 124, 0.16);
+    }
+    .check-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 560px) { .check-grid { grid-template-columns: 1fr; } }
+    .check-card { display: flex; align-items: flex-start; gap: 8px; padding: 9px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: #fdfaf8; font-size: 12px; cursor: pointer; }
+    .check-card.low { background: var(--amber-bg); border-color: var(--amber-border); }
+
+    /* Modal & Toast */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 45, 40, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 70;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--surface); }
+    .modal-head h3 { margin: 0; font-size: 15px; font-weight: 700; }
+    .modal-body { padding: 18px 20px; }
+    .modal-close { background: none; border: none; font-size: 20px; color: var(--muted); cursor: pointer; padding: 2px 6px; border-radius: 6px; }
+    .modal-close:hover { background: var(--blush); color: var(--text); }
+
+    .toast-wrap { position: fixed; right: 18px; bottom: 18px; z-index: 90; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+    .toast {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      box-shadow: var(--shadow-lg);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      max-width: 360px;
+    }
+    .toast-dot { width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0; }
+    .toast-success .toast-dot { background: #10b981; }
+    .toast-info .toast-dot { background: var(--accent); }
+    .toast-danger .toast-dot { background: #e11d48; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. ADMIN OPERATIONS PORTAL ('admin' shell) ==================== -->
+  <div id="shell-admin" class="app-shell active">
+    <header class="top-header">
+      <div class="header-tier-1">
+        <div class="brand-group">
+          <div class="brand-logo">BMB</div>
+          <div>
+            <div class="brand-name">BMB | Beauty Mums &amp; Babies &mdash; Outdoor Operations</div>
+            <div class="brand-meta">Paragon #05-07A HQ &bull; Field Dispatch, Beds &amp; Bundle Stock</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <input id="global-search" class="search-input" type="text" placeholder="Search client, therapist, bed, bundle..." />
+          <button id="open-portal-btn" class="btn btn-primary" type="button" data-action="open-portal">Open Therapist Portal &#8599;</button>
+          <button id="reset-btn" class="btn" type="button">Reset Demo Data</button>
+        </div>
+      </div>
+
+      <div class="header-tier-2">
+        <nav class="top-nav" id="admin-nav" aria-label="Primary Navigation">
+          <button class="nav-tab active" data-tab="dashboard" type="button">Overall Dashboard</button>
+          <button class="nav-tab" data-tab="calendar" type="button">Calendar View</button>
+          <button class="nav-tab" data-tab="teams" type="button">Outdoor Teams <span class="nav-count" id="cnt-teams">5</span></button>
+          <button class="nav-tab" data-tab="beds" type="button">Portable Beds <span class="nav-count" id="cnt-beds">8</span></button>
+          <button class="nav-tab" data-tab="bookings" type="button">Bookings <span class="nav-count" id="cnt-bookings">0</span></button>
+          <button class="nav-tab" data-tab="stock" type="button">Stock Tracking <span class="nav-count" id="cnt-stock">4</span></button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <section id="view-dashboard" class="admin-view active"></section>
+      <section id="view-calendar" class="admin-view"></section>
+      <section id="view-teams" class="admin-view"></section>
+      <section id="view-beds" class="admin-view"></section>
+      <section id="view-bookings" class="admin-view"></section>
+      <section id="view-stock" class="admin-view"></section>
+    </main>
+  </div>
+
+  <!-- ==================== 2. STANDALONE THERAPIST PORTAL ('therapist-portal' shell) ==================== -->
+  <div id="shell-portal" class="app-shell">
+    <header class="top-header">
+      <div class="header-tier-1">
+        <div class="brand-group">
+          <div class="brand-logo">BMB</div>
+          <div>
+            <div class="brand-name">BMB Therapist Portal</div>
+            <div class="brand-meta">Field Check-In, Sessions &amp; Personal Bundle Stock</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <label for="portal-therapist-select" style="font-size:12px;font-weight:600;color:var(--muted)">Therapist:</label>
+          <select id="portal-therapist-select" class="btn" style="background:var(--surface)"></select>
+          <button id="back-admin-btn" class="btn" type="button" data-action="back-admin">&larr; Back to Admin View</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="portal-main" class="page-main"></main>
+  </div>
+
+  <!-- Shared Modal -->
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">Modal</h3>
+        <button id="modal-close-btn" class="modal-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-wrap" class="toast-wrap"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'bmb_ops_demo_v9';
+      var DEMO_TODAY = '2026-12-29';
+
+      /* Safe storage with in-memory fallback */
+      var memoryFallback = {};
+      var safeStorage = {
+        get: function (key) {
+          try {
+            if (window.localStorage) {
+              return window.localStorage.getItem(key);
+            }
+          } catch (e) {}
+          return Object.prototype.hasOwnProperty.call(memoryFallback, key) ? memoryFallback[key] : null;
+        },
+        set: function (key, val) {
+          memoryFallback[key] = val;
+          try {
+            if (window.localStorage) {
+              window.localStorage.setItem(key, val);
+            }
+          } catch (e) {}
+        }
+      };
+
+      var THERAPISTS = ['Jasmine Ng', 'Siti Aminah', 'Chloe Koh', 'Priya R.', 'Cheryl Lim'];
+
+      var THERAPIST_META = {
+        'Jasmine Ng': { role: 'Senior Therapist', zone: 'River Valley / Central', initials: 'JN' },
+        'Siti Aminah': { role: 'Prenatal Specialist', zone: 'Newton / Novena', initials: 'SA' },
+        'Chloe Koh': { role: 'Lactation Specialist', zone: 'Bukit Timah / West', initials: 'CK' },
+        'Priya R.': { role: 'Postnatal Therapist', zone: 'Marine Parade / East', initials: 'PR' },
+        'Cheryl Lim': { role: 'Maternity Specialist', zone: 'Clementi / Bukit Timah', initials: 'CL' }
+      };
+
+      var SERVICES = [
+        '90m Postnatal Massage',
+        '120m Prenatal Therapy',
+        '75m Lactation Massage',
+        '60m Prenatal Therapy',
+        '90m Postnatal Care'
+      ];
+
+      var SERVICE_SHORT = {
+        '90m Postnatal Massage': '90m PN',
+        '120m Prenatal Therapy': '120m Pre',
+        '75m Lactation Massage': '75m Lac',
+        '60m Prenatal Therapy': '60m Pre',
+        '90m Postnatal Care': '90m Care'
+      };
+
+      var AREAS = ['River Valley', 'Newton', 'Bukit Timah', 'Marine Parade', 'Ang Mo Kio', 'Clementi'];
+
+      function createSeedData() {
+        return {
+          activityLog: [
+            { id: 'ACT-1', time: '09:32 AM', type: 'green', text: 'Jasmine Ng checked in at Mrs. Tan (River Valley) \u2022 Bed BMB-04' },
+            { id: 'ACT-2', time: '09:15 AM', type: 'blue', text: 'Lalamove #LL-9821 en route with BMB-08 to Newton (Siti Aminah)' },
+            { id: 'ACT-3', time: '08:50 AM', type: 'amber', text: 'Low bundle alert: Siti Aminah has 1 Belly Binding Wrap Set remaining' },
+            { id: 'ACT-4', time: '08:40 AM', type: 'amber', text: 'Low bundle alert: Priya R. has 1 Postnatal Herbal Oil Bundle remaining' },
+            { id: 'ACT-5', time: '08:25 AM', type: 'rose', text: 'Emergency Rental Fallback BMB-RENT-01 active for BKB-3307 (Laura Koh)' }
+          ],
+          stock: [
+            { id: 'STK-001', name: 'Postnatal Herbal Oil Bundle', category: 'Oils & Balms', qty: 36, reorder: 10 },
+            { id: 'STK-002', name: 'Belly Binding Wrap Set', category: 'Wraps & Care', qty: 30, reorder: 10 },
+            { id: 'STK-003', name: 'Warming Cream Pack', category: 'Thermal Care', qty: 26, reorder: 8 },
+            { id: 'STK-004', name: 'Disposable Bed Sheets', category: 'Disposables', qty: 44, reorder: 12 }
+          ],
+          therapistStock: {
+            'Jasmine Ng': { 'STK-001': 6, 'STK-002': 5, 'STK-003': 6, 'STK-004': 8 },
+            'Siti Aminah': { 'STK-001': 5, 'STK-002': 1, 'STK-003': 5, 'STK-004': 7 },
+            'Chloe Koh': { 'STK-001': 6, 'STK-002': 5, 'STK-003': 6, 'STK-004': 6 },
+            'Priya R.': { 'STK-001': 1, 'STK-002': 5, 'STK-003': 6, 'STK-004': 7 },
+            'Cheryl Lim': { 'STK-001': 7, 'STK-002': 6, 'STK-003': 5, 'STK-004': 8 }
+          },
+          dispatches: [
+            {
+              id: 'TD-401', bookingId: 'BKB-3301', therapist: 'Jasmine Ng', client: 'Mrs. Tan', area: 'River Valley',
+              service: '90m Postnatal Massage', bedId: 'BMB-04', lalamoveRef: '', status: 'On-Site',
+              checkInTime: '09:32 AM', checkOutTime: '', sessionNotes: '',
+              consumablesUsed: ['STK-001', 'STK-004'], bedHandover: 'Left at Client'
+            },
+            {
+              id: 'TD-402', bookingId: 'BKB-3302', therapist: 'Siti Aminah', client: 'Sarah Lim', area: 'Newton',
+              service: '120m Prenatal Therapy', bedId: 'BMB-08', lalamoveRef: 'LL-9821', status: 'In Transit',
+              checkInTime: '', checkOutTime: '', sessionNotes: '',
+              consumablesUsed: [], bedHandover: 'Returned to HQ'
+            },
+            {
+              id: 'TD-403', bookingId: 'BKB-3303', therapist: 'Chloe Koh', client: 'Evelyn Wong', area: 'Bukit Timah',
+              service: '75m Lactation Massage', bedId: 'BMB-12', lalamoveRef: 'LL-9844', status: 'Dispatched',
+              checkInTime: '', checkOutTime: '', sessionNotes: '',
+              consumablesUsed: [], bedHandover: 'Passed to Next Therapist'
+            },
+            {
+              id: 'TD-404', bookingId: 'BKB-3304', therapist: 'Priya R.', client: 'Michelle Chew', area: 'Marine Parade',
+              service: '90m Postnatal Care', bedId: 'BMB-14', lalamoveRef: '', status: 'Scheduled',
+              checkInTime: '', checkOutTime: '', sessionNotes: '',
+              consumablesUsed: [], bedHandover: 'Returned to HQ'
+            },
+            {
+              id: 'TD-405', bookingId: 'BKB-3306', therapist: 'Cheryl Lim', client: 'Adeline Goh', area: 'Clementi',
+              service: '90m Postnatal Massage', bedId: 'BMB-02', lalamoveRef: '', status: 'Scheduled',
+              checkInTime: '', checkOutTime: '', sessionNotes: '',
+              consumablesUsed: [], bedHandover: 'Returned to HQ'
+            }
+          ],
+          beds: [
+            { id: 'BMB-01', type: 'Prenatal Foldable Bed', location: 'Paragon HQ #05-07A', assigned: '--', status: 'Ready', nextSession: 'Dec 29, 02:30 PM (Vanessa Lee)' },
+            { id: 'BMB-02', type: 'Postnatal Massage Bed', location: 'Paragon HQ #05-07A', assigned: 'Cheryl Lim / BKB-3306', status: 'Ready', nextSession: 'Dec 30, 10:00 AM (Adeline Goh)' },
+            { id: 'BMB-04', type: 'Maternity Deluxe Bed', location: '14 River Valley Rd', assigned: 'Jasmine Ng / BKB-3301', status: 'Deployed', nextSession: 'Dec 31, 01:00 PM (Grace Chia)' },
+            { id: 'BMB-05', type: 'Postnatal Massage Bed', location: 'Paragon HQ (Cleaning Room)', assigned: 'Housekeeping', status: 'Cleaning', nextSession: 'Dec 31, 04:00 PM (Standby)' },
+            { id: 'BMB-08', type: 'Maternity Deluxe Bed', location: 'In Transit \u2022 Lalamove #LL-9821', assigned: 'Siti Aminah / BKB-3302', status: 'In Transit', nextSession: 'Dec 30, 02:00 PM (Melissa Ng)' },
+            { id: 'BMB-12', type: 'Standard Foldable Bed', location: 'Bukit Timah', assigned: 'Chloe Koh / BKB-3303', status: 'Deployed', nextSession: 'Jan 2, 10:30 AM (Fiona Lim)' },
+            { id: 'BMB-14', type: 'Maternity Deluxe Bed', location: '52 Marine Parade', assigned: 'Priya R. / BKB-3304', status: 'Deployed', nextSession: 'Dec 31, 10:00 AM (Hui Ling Tan)' },
+            { id: 'BMB-RENT-01', type: 'Rental Fallback Bed', location: '88 Bukit Timah Rd', assigned: 'Cheryl Lim / BKB-3307', status: 'Rental Fallback', nextSession: 'Returning Dec 31, 12:00 PM' }
+          ],
+          bookings: [
+            { id: 'BKB-3295', date: '2026-12-18', time: '02:00 PM', client: 'Tanya Raj', area: 'Marine Parade', service: '60m Prenatal Therapy', therapist: 'Priya R.', bedId: 'BMB-14', pdpaSigned: true, status: 'Completed' },
+            { id: 'BKB-3296', date: '2026-12-22', time: '10:00 AM', client: 'Amanda Lau', area: 'River Valley', service: '90m Postnatal Massage', therapist: 'Jasmine Ng', bedId: 'BMB-04', pdpaSigned: true, status: 'Completed' },
+            { id: 'BKB-3298', date: '2026-12-28', time: '09:30 AM', client: 'Kelly Ong', area: 'River Valley', service: '90m Postnatal Massage', therapist: 'Jasmine Ng', bedId: 'BMB-04', pdpaSigned: true, status: 'Completed' },
+            { id: 'BKB-3299', date: '2026-12-28', time: '11:00 AM', client: 'Nadia Rahman', area: 'Newton', service: '120m Prenatal Therapy', therapist: 'Siti Aminah', bedId: 'BMB-08', pdpaSigned: true, status: 'Completed' },
+            { id: 'BKB-3300', date: '2026-12-28', time: '02:00 PM', client: 'Sharon Tay', area: 'Bukit Timah', service: '75m Lactation Massage', therapist: 'Chloe Koh', bedId: 'BMB-12', pdpaSigned: true, status: 'Completed' },
+            { id: 'BKB-3301', date: '2026-12-29', time: '09:30 AM', client: 'Mrs. Tan', area: 'River Valley', service: '90m Postnatal Massage', therapist: 'Jasmine Ng', bedId: 'BMB-04', pdpaSigned: true, status: 'On-Site' },
+            { id: 'BKB-3302', date: '2026-12-29', time: '10:30 AM', client: 'Sarah Lim', area: 'Newton', service: '120m Prenatal Therapy', therapist: 'Siti Aminah', bedId: 'BMB-08', pdpaSigned: true, status: 'In Transit' },
+            { id: 'BKB-3303', date: '2026-12-29', time: '11:15 AM', client: 'Evelyn Wong', area: 'Bukit Timah', service: '75m Lactation Massage', therapist: 'Chloe Koh', bedId: 'BMB-12', pdpaSigned: true, status: 'Dispatched' },
+            { id: 'BKB-3304', date: '2026-12-29', time: '02:00 PM', client: 'Michelle Chew', area: 'Marine Parade', service: '90m Postnatal Care', therapist: 'Priya R.', bedId: 'BMB-14', pdpaSigned: true, status: 'Scheduled' },
+            { id: 'BKB-3305', date: '2026-12-29', time: '02:30 PM', client: 'Vanessa Lee', area: 'Ang Mo Kio', service: '60m Prenatal Therapy', therapist: 'Jasmine Ng', bedId: 'BMB-01', pdpaSigned: false, status: 'Scheduled' },
+            { id: 'BKB-3306', date: '2026-12-30', time: '10:00 AM', client: 'Adeline Goh', area: 'Clementi', service: '90m Postnatal Massage', therapist: 'Cheryl Lim', bedId: 'BMB-02', pdpaSigned: true, status: 'Scheduled' },
+            { id: 'BKB-3307', date: '2026-12-30', time: '11:30 AM', client: 'Laura Koh', area: 'Bukit Timah', service: '120m Prenatal Therapy', therapist: 'Cheryl Lim', bedId: 'BMB-RENT-01', pdpaSigned: true, status: 'Rental Fallback' },
+            { id: 'BKB-3308', date: '2026-12-30', time: '02:00 PM', client: 'Melissa Ng', area: 'Newton', service: '75m Lactation Massage', therapist: 'Siti Aminah', bedId: 'BMB-08', pdpaSigned: true, status: 'Scheduled' },
+            { id: 'BKB-3309', date: '2026-12-31', time: '10:00 AM', client: 'Hui Ling Tan', area: 'Marine Parade', service: '90m Postnatal Care', therapist: 'Priya R.', bedId: 'BMB-14', pdpaSigned: true, status: 'Scheduled' },
+            { id: 'BKB-3310', date: '2026-12-31', time: '01:00 PM', client: 'Grace Chia', area: 'River Valley', service: '90m Postnatal Massage', therapist: 'Jasmine Ng', bedId: 'BMB-04', pdpaSigned: false, status: 'Scheduled' },
+            { id: 'BKB-3311', date: '2027-01-02', time: '10:30 AM', client: 'Fiona Lim', area: 'Bukit Timah', service: '120m Prenatal Therapy', therapist: 'Chloe Koh', bedId: 'BMB-12', pdpaSigned: true, status: 'Scheduled' }
+          ]
+        };
+      }
+
+      function loadState() {
+        try {
+          var raw = safeStorage.get(STORAGE_KEY);
+          if (!raw) return createSeedData();
+          var parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.bookings) || !Array.isArray(parsed.dispatches) || !Array.isArray(parsed.beds) || !Array.isArray(parsed.stock) || !parsed.therapistStock) {
+            return createSeedData();
+          }
+          return parsed;
+        } catch (e) {
+          return createSeedData();
+        }
+      }
+
+      var state = loadState();
+      var ui = {
+        currentShell: 'admin',
+        activeTab: 'dashboard',
+        search: '',
+        bedFilter: 'All',
+        bookingFilter: 'All',
+        portalTherapist: 'Jasmine Ng',
+        stockView: 'team',
+        calMode: 'overall',
+        calRange: 'month',
+        calMonth: 11,
+        calYear: 2026,
+        weekStart: '2026-12-28',
+        calTherapistFilter: 'All'
+      };
+
+      function saveState() {
+        try {
+          safeStorage.set(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function nowStr() {
+        return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str).replace(/[&<>"']/g, function (m) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+        });
+      }
+
+      function parseISO(str) {
+        var p = str.split('-');
+        return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+      }
+
+      function toISO(d) {
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function addDays(iso, n) {
+        var d = parseISO(iso);
+        d.setDate(d.getDate() + n);
+        return toISO(d);
+      }
+
+      function fmtDateShort(iso) {
+        return parseISO(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      }
+
+      function fmtMonthYear(y, m) {
+        return new Date(y, m, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      }
+
+      function addLog(text, type) {
+        state.activityLog.unshift({
+          id: 'ACT-' + Date.now() + '-' + Math.floor(Math.random() * 100),
+          time: nowStr(),
+          type: type || 'info',
+          text: text
+        });
+        if (state.activityLog.length > 25) state.activityLog.pop();
+      }
+
+      function toast(message, type) {
+        var wrap = document.getElementById('toast-wrap');
+        if (!wrap) return;
+        var el = document.createElement('div');
+        el.className = 'toast toast-' + (type || 'success');
+        el.innerHTML = '<span class="toast-dot"></span><span>' + esc(message) + '</span>';
+        wrap.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 3200);
+      }
+
+      function openModal(title, bodyHtml) {
+        var t = document.getElementById('modal-title');
+        var b = document.getElementById('modal-body');
+        var o = document.getElementById('modal-overlay');
+        if (t) t.textContent = title;
+        if (b) b.innerHTML = bodyHtml;
+        if (o) o.classList.add('open');
+      }
+
+      function closeModal() {
+        var o = document.getElementById('modal-overlay');
+        if (o) o.classList.remove('open');
+      }
+
+      function getLowStockAlerts() {
+        var alerts = [];
+        for (var i = 0; i < THERAPISTS.length; i++) {
+          var t = THERAPISTS[i];
+          var bag = state.therapistStock[t] || {};
+          for (var j = 0; j < state.stock.length; j++) {
+            var sku = state.stock[j];
+            var rem = typeof bag[sku.id] === 'number' ? bag[sku.id] : 0;
+            if (rem <= 1) {
+              alerts.push({ therapist: t, skuId: sku.id, name: sku.name, remaining: rem });
+            }
+          }
+        }
+        return alerts;
+      }
+
+      function badge(status) {
+        var cls = 'badge';
+        if (status === 'On-Site' || status === 'Ready' || status === 'Completed' || status === 'Healthy' || status === 'Signed') cls += ' badge-green';
+        else if (status === 'In Transit' || status === 'Cleaning' || status === 'Pending' || status === 'Low \u2014 Collect from HQ' || status === 'Low Stock') cls += ' badge-amber';
+        else if (status === 'Dispatched' || status === 'Deployed' || status === 'Scheduled') cls += ' badge-blue';
+        else if (status === 'Rental Fallback' || status === 'Out of Stock') cls += ' badge-rose';
+        return '<span class="' + cls + '">' + esc(status) + '</span>';
+      }
+
+      function eventClass(status) {
+        if (status === 'On-Site') return 'ev-green';
+        if (status === 'In Transit') return 'ev-amber';
+        if (status === 'Completed') return 'ev-slate';
+        if (status === 'Rental Fallback') return 'ev-rose';
+        return '';
+      }
+
+      function matchSearch(obj) {
+        var q = ui.search.trim().toLowerCase();
+        if (!q) return true;
+        var keys = Object.keys(obj);
+        for (var i = 0; i < keys.length; i++) {
+          if (String(obj[keys[i]]).toLowerCase().indexOf(q) !== -1) return true;
+        }
+        return false;
+      }
+
+      /* ================= SHELL SWITCHING & SAFE HASH ROUTING ================= */
+      function switchShell(shell) {
+        ui.currentShell = (shell === 'therapist-portal') ? 'therapist-portal' : 'admin';
+
+        var adminShell = document.getElementById('shell-admin');
+        var portalShell = document.getElementById('shell-portal');
+        if (adminShell) adminShell.classList.toggle('active', ui.currentShell === 'admin');
+        if (portalShell) portalShell.classList.toggle('active', ui.currentShell === 'therapist-portal');
+
+        try {
+          var targetHash = (ui.currentShell === 'therapist-portal') ? '#therapist-portal' : '#admin';
+          if (window.location.hash !== targetHash) {
+            window.location.hash = targetHash;
+          }
+        } catch (err) {}
+
+        renderAll();
+      }
+
+      function syncRoute() {
+        var h = '';
+        try {
+          h = (window.location.hash || '#admin').toLowerCase();
+        } catch (err) {
+          h = '#admin';
+        }
+        var targetShell = (h.indexOf('therapist-portal') !== -1) ? 'therapist-portal' : 'admin';
+        switchShell(targetShell);
+      }
+
+      function switchAdminTab(tab) {
+        ui.activeTab = tab;
+        var tabs = document.querySelectorAll('#admin-nav .nav-tab');
+        for (var i = 0; i < tabs.length; i++) {
+          tabs[i].classList.toggle('active', tabs[i].getAttribute('data-tab') === tab);
+        }
+        var views = document.querySelectorAll('.admin-view');
+        for (var j = 0; j < views.length; j++) {
+          views[j].classList.toggle('active', views[j].id === 'view-' + tab);
+        }
+      }
+
+      function updateCounts() {
+        var ct = document.getElementById('cnt-teams');
+        var cb = document.getElementById('cnt-beds');
+        var ck = document.getElementById('cnt-bookings');
+        var cs = document.getElementById('cnt-stock');
+        if (ct) ct.textContent = THERAPISTS.length;
+        if (cb) cb.textContent = state.beds.length;
+        if (ck) ck.textContent = state.bookings.length;
+        if (cs) cs.textContent = state.stock.length;
+      }
+
+      /* ================= 1A. OVERALL DASHBOARD ================= */
+      function renderDashboard() {
+        var activeJobs = state.dispatches.filter(function (d) { return d.status === 'On-Site' || d.status === 'In Transit' || d.status === 'Dispatched'; }).length;
+        var bedsDeployed = state.beds.filter(function (b) { return b.status === 'Deployed' || b.status === 'In Transit'; }).length;
+        var bedsReady = state.beds.filter(function (b) { return b.status === 'Ready'; }).length;
+        var alerts = getLowStockAlerts();
+        var lowMap = {};
+        alerts.forEach(function (a) { lowMap[a.therapist] = true; });
+        var lowCount = Object.keys(lowMap).length;
+        var pendingPdpa = state.bookings.filter(function (b) { return !b.pdpaSigned; });
+
+        var pipeRows = state.dispatches.filter(matchSearch).map(function (d) {
+          return '<tr>' +
+            '<td><strong>' + esc(d.id) + '</strong></td>' +
+            '<td>' + esc(d.therapist) + '</td>' +
+            '<td><strong>' + esc(d.client) + '</strong><div class="card-subtitle">' + esc(d.area) + '</div></td>' +
+            '<td>' + esc(d.bedId) + '</td>' +
+            '<td>' + badge(d.status) + '</td>' +
+            '<td class="text-right"><button class="btn btn-sm" type="button" data-action="launch-portal" data-therapist="' + esc(d.therapist) + '">Portal &#8599;</button></td>' +
+          '</tr>';
+        }).join('');
+
+        var lowAlertHtml = alerts.length ? alerts.map(function (a) {
+          return '<div class="alert-item"><div><strong>' + esc(a.therapist) + '</strong> low on <strong>' + esc(a.name) + '</strong> (' + a.remaining + ' left)</div>' +
+            '<button class="btn btn-primary btn-sm" type="button" data-action="restock-therapist" data-therapist="' + esc(a.therapist) + '" data-sku="' + esc(a.skuId) + '" data-qty="5">Mark Collected (+5)</button></div>';
+        }).join('') : '<div class="text-muted">All therapists have healthy bundle counts (&gt; 1).</div>';
+
+        var pdpaHtml = pendingPdpa.length ? pendingPdpa.map(function (b) {
+          return '<div class="alert-item"><div><strong>' + esc(b.client) + '</strong> (' + esc(b.id) + ') awaiting PDPA/T&amp;C</div>' +
+            '<button class="btn btn-sm" type="button" data-action="toggle-pdpa" data-id="' + esc(b.id) + '">Mark Signed</button></div>';
+        }).join('') : '<div class="text-muted">All bookings have signed PDPA &amp; T&amp;C.</div>';
+
+        var logRows = state.activityLog.slice(0, 8).map(function (item) {
+          var c = item.type === 'green' ? '#10b981' : (item.type === 'amber' ? '#f59e0b' : (item.type === 'blue' ? '#0ea5e9' : (item.type === 'rose' ? '#e11d48' : '#c98a7c')));
+          return '<div class="log-item"><span class="log-dot" style="background:' + c + '"></span><span>' + esc(item.text) + '</span><span class="log-time">' + esc(item.time) + '</span></div>';
+        }).join('');
+
+        document.getElementById('view-dashboard').innerHTML =
+          '<div class="stack">' +
+            '<div class="grid grid-4">' +
+              '<button class="kpi-card" type="button" data-action="goto-tab" data-tab="teams"><div class="kpi-label">Active Teams</div><div class="kpi-value text-blue">' + activeJobs + '</div><div class="kpi-sub">On-site, in transit or dispatched</div></button>' +
+              '<button class="kpi-card" type="button" data-action="goto-tab" data-tab="beds"><div class="kpi-label">Beds Deployed</div><div class="kpi-value">' + bedsDeployed + '</div><div class="kpi-sub">At client homes or en route</div></button>' +
+              '<button class="kpi-card" type="button" data-action="goto-tab" data-tab="beds"><div class="kpi-label">Beds Ready at HQ</div><div class="kpi-value text-green">' + bedsReady + '</div><div class="kpi-sub">Sanitized &amp; ready to deploy</div></button>' +
+              '<button class="kpi-card" type="button" data-action="goto-stock-team"><div class="kpi-label">Low-Stock Therapists</div><div class="kpi-value ' + (lowCount ? 'text-amber' : 'text-green') + '">' + lowCount + '</div><div class="kpi-sub">' + alerts.length + ' bundle(s) at &le; 1 left</div></button>' +
+            '</div>' +
+            '<div class="card card-tight" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">' +
+              '<div style="font-size:13px;font-weight:700">Quick Actions</div>' +
+              '<div class="btn-group">' +
+                '<button class="btn btn-primary" type="button" data-action="new-booking">+ New Booking</button>' +
+                '<button class="btn" type="button" data-action="open-lalamove">Dispatch Lalamove</button>' +
+                '<button class="btn" type="button" data-action="open-issue-modal">+ Issue Bundle</button>' +
+                '<button class="btn btn-danger" type="button" data-action="req-rental">Emergency Rental Fallback</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="grid grid-dash">' +
+              '<div class="card">' +
+                '<div class="card-header"><div><h2 class="card-title">Today\'s Live Dispatch Pipeline</h2><p class="card-subtitle">Dec 29, 2026 &bull; Real-time status synced with Therapist Portal</p></div></div>' +
+                '<div class="table-wrap"><table class="tbl-med"><thead><tr><th>ID</th><th>Therapist</th><th>Client</th><th>Bed</th><th>Status</th><th class="text-right">Portal</th></tr></thead><tbody>' + pipeRows + '</tbody></table></div>' +
+              '</div>' +
+              '<div class="stack">' +
+                '<div class="card"><div class="card-header"><h2 class="card-title">Critical Alerts</h2></div><div class="stack">' +
+                  '<div class="alert-box ' + (alerts.length ? 'alert-amber' : 'alert-green') + '"><strong>Low-Stock Therapists (&le; 1 Bundle)</strong>' + lowAlertHtml + '</div>' +
+                  '<div class="alert-box ' + (pendingPdpa.length ? 'alert-amber' : 'alert-green') + '"><strong>PDPA / T&amp;C Pending</strong>' + pdpaHtml + '</div>' +
+                '</div></div>' +
+                '<div class="card"><div class="card-header"><h2 class="card-title">Activity Log</h2><span class="badge badge-blush">Auto-sync</span></div><div>' + logRows + '</div></div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      /* ================= 1B. CALENDAR VIEW ================= */
+      function renderCalendar() {
+        var topBar =
+          '<div class="card card-tight" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">' +
+            '<div class="btn-group">' +
+              '<button class="pill ' + (ui.calMode === 'overall' ? 'active' : '') + '" type="button" data-action="cal-mode" data-val="overall">Overall Booking Calendar</button>' +
+              '<button class="pill ' + (ui.calMode === 'team' ? 'active' : '') + '" type="button" data-action="cal-mode" data-val="team">Per-Therapist Outdoor Team Calendar</button>' +
+            '</div>' +
+            '<div class="cal-legend">' +
+              '<span><i class="cal-dot" style="background:#10b981"></i>On-Site</span>' +
+              '<span><i class="cal-dot" style="background:#f59e0b"></i>In Transit</span>' +
+              '<span><i class="cal-dot" style="background:#0ea5e9"></i>Scheduled</span>' +
+              '<span><i class="cal-dot" style="background:#78716c"></i>Completed</span>' +
+              '<span><i class="cal-dot" style="background:#e11d48"></i>Rental Fallback</span>' +
+            '</div>' +
+          '</div>';
+
+        var body = '';
+        if (ui.calMode === 'overall') {
+          var sub =
+            '<div class="card card-tight" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">' +
+              '<div class="btn-group">' +
+                '<button class="btn btn-sm" type="button" data-action="cal-prev">&larr; Prev</button>' +
+                '<button class="btn btn-sm" type="button" data-action="cal-today">Today (Dec 29)</button>' +
+                '<button class="btn btn-sm" type="button" data-action="cal-next">Next &rarr;</button>' +
+                '<strong style="margin-left:8px;font-size:15px">' + (ui.calRange === 'month' ? fmtMonthYear(ui.calYear, ui.calMonth) : (fmtDateShort(ui.weekStart) + ' \u2013 ' + fmtDateShort(addDays(ui.weekStart, 6)))) + '</strong>' +
+              '</div>' +
+              '<div class="btn-group">' +
+                '<button class="pill ' + (ui.calRange === 'month' ? 'active' : '') + '" type="button" data-action="cal-range" data-val="month">Month</button>' +
+                '<button class="pill ' + (ui.calRange === 'week' ? 'active' : '') + '" type="button" data-action="cal-range" data-val="week">Week</button>' +
+                '<button class="btn btn-primary btn-sm" type="button" data-action="new-booking">+ New Booking</button>' +
+              '</div>' +
+            '</div>';
+
+          var cells = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(function (d) { return '<div class="cal-dow">' + d + '</div>'; }).join('');
+          var days = [];
+          if (ui.calRange === 'month') {
+            var first = new Date(ui.calYear, ui.calMonth, 1);
+            var startOffset = (first.getDay() + 6) % 7;
+            var startDate = new Date(ui.calYear, ui.calMonth, 1 - startOffset);
+            for (var i = 0; i < 42; i++) {
+              var cur = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + i);
+              days.push({ iso: toISO(cur), num: cur.getDate(), other: cur.getMonth() !== ui.calMonth });
+            }
+          } else {
+            for (var w = 0; w < 7; w++) {
+              var wi = addDays(ui.weekStart, w);
+              days.push({ iso: wi, num: parseInt(wi.slice(8, 10), 10), other: false });
+            }
+          }
+
+          days.forEach(function (day) {
+            var evs = state.bookings.filter(function (b) { return b.date === day.iso && matchSearch(b); });
+            var evHtml = evs.map(function (b) {
+              var ini = (THERAPIST_META[b.therapist] && THERAPIST_META[b.therapist].initials) || 'BMB';
+              return '<button type="button" class="cal-event ' + eventClass(b.status) + '" data-action="edit-booking" data-id="' + esc(b.id) + '">' +
+                '<div class="cal-event-title">' + esc(b.time.replace(' AM', 'a').replace(' PM', 'p')) + ' ' + esc(b.client) + '</div>' +
+                '<div class="cal-event-meta">' + esc(SERVICE_SHORT[b.service] || b.service) + ' &bull; ' + esc(ini) + ' &bull; ' + esc(b.bedId) + '</div></button>';
+            }).join('');
+            cells += '<div class="cal-cell' + (day.other ? ' other-month' : '') + (day.iso === DEMO_TODAY ? ' is-today' : '') + '" data-action="new-booking-date" data-date="' + day.iso + '">' +
+              '<div class="cal-day-head">' + (day.iso === DEMO_TODAY ? '<span class="cal-today-num">' + day.num + '</span>' : '<span>' + day.num + '</span>') + '</div>' + evHtml + '</div>';
+          });
+          body = sub + '<div class="cal-scroll"><div class="cal-month-grid">' + cells + '</div></div>';
+        } else {
+          var weekDates = [];
+          for (var d = 0; d < 7; d++) weekDates.push(addDays(ui.weekStart, d));
+          var opts = '<option value="All"' + (ui.calTherapistFilter === 'All' ? ' selected' : '') + '>All Therapists (5)</option>' +
+            THERAPISTS.map(function (t) { return '<option value="' + esc(t) + '"' + (ui.calTherapistFilter === t ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('');
+          var tBar =
+            '<div class="card card-tight" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">' +
+              '<div class="btn-group">' +
+                '<button class="btn btn-sm" type="button" data-action="week-prev">&larr; Prev Week</button>' +
+                '<button class="btn btn-sm" type="button" data-action="cal-today">This Week (Dec 28 \u2013 Jan 3)</button>' +
+                '<button class="btn btn-sm" type="button" data-action="week-next">Next Week &rarr;</button>' +
+                '<strong style="margin-left:8px;font-size:14px">' + fmtDateShort(weekDates[0]) + ' \u2013 ' + fmtDateShort(weekDates[6]) + '</strong>' +
+              '</div>' +
+              '<div class="btn-group"><select id="cal-therapist-select" class="btn btn-sm" style="background:var(--surface)">' + opts + '</select><button class="btn btn-primary btn-sm" type="button" data-action="new-booking">+ New Booking</button></div>' +
+            '</div>';
+          var th = '<th class="res-col-head">Outdoor Therapist</th>' + weekDates.map(function (iso) {
+            var dt = parseISO(iso);
+            return '<th class="' + (iso === DEMO_TODAY ? 'is-today-col' : '') + '">' + dt.toLocaleDateString('en-US', { weekday: 'short' }) + ' ' + dt.getDate() + ' ' + dt.toLocaleDateString('en-US', { month: 'short' }) + '</th>';
+          }).join('');
+          var trs = THERAPISTS.filter(function (t) { return ui.calTherapistFilter === 'All' || ui.calTherapistFilter === t; }).map(function (t) {
+            var meta = THERAPIST_META[t];
+            var tds = weekDates.map(function (iso) {
+              var jobs = state.bookings.filter(function (b) { return b.therapist === t && b.date === iso && matchSearch(b); });
+              var conf = jobs.length >= 2 ? '<div class="conflict-banner">&#9888; Conflict (' + jobs.length + ' jobs)</div>' : '';
+              var cards = jobs.map(function (b) {
+                return '<button type="button" class="cal-event ' + eventClass(b.status) + '" data-action="edit-booking" data-id="' + esc(b.id) + '">' +
+                  '<div class="cal-event-title">' + esc(b.time) + ' &bull; ' + esc(b.client) + '</div>' +
+                  '<div class="cal-event-meta">' + esc(b.area) + ' &bull; Bed: ' + esc(b.bedId) + '</div></button>';
+              }).join('');
+              return '<td><div class="res-cell-inner" data-action="new-booking-slot" data-therapist="' + esc(t) + '" data-date="' + iso + '">' + conf + cards + '<div class="res-empty">+ Open Slot</div></div></td>';
+            }).join('');
+            return '<tr><td class="res-therapist"><div style="font-weight:700;font-size:13px">' + esc(t) + '</div><div class="card-subtitle">' + esc(meta.role) + '</div><div style="margin-top:6px"><span class="badge badge-blush">' + esc(meta.zone) + '</span></div></td>' + tds + '</tr>';
+          }).join('');
+          body = tBar + '<div class="table-wrap"><table class="res-table"><thead><tr>' + th + '</tr></thead><tbody>' + trs + '</tbody></table></div>';
+        }
+        document.getElementById('view-calendar').innerHTML = '<div class="stack">' + topBar + body + '</div>';
+      }
+
+      /* ================= 1C. OUTDOOR TEAMS ================= */
+      function renderTeams() {
+        var cards = THERAPISTS.filter(function (t) {
+          var meta = THERAPIST_META[t];
+          return matchSearch({ t: t, role: meta.role, zone: meta.zone });
+        }).map(function (t) {
+          var meta = THERAPIST_META[t];
+          var d = state.dispatches.find(function (x) { return x.therapist === t; });
+          var status = d ? d.status : 'Scheduled';
+          var bag = state.therapistStock[t] || {};
+          var lowCnt = state.stock.filter(function (s) { return (bag[s.id] || 0) <= 1; }).length;
+          return '<div class="card stack" style="gap:12px">' +
+            '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">' +
+              '<div><div style="font-size:15px;font-weight:700">' + esc(t) + '</div><div class="card-subtitle">' + esc(meta.role) + '</div></div>' +
+              badge(status) +
+            '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="badge badge-blush">' + esc(meta.zone) + '</span>' + (lowCnt ? '<span class="badge badge-amber">' + lowCnt + ' Low Stock</span>' : '<span class="badge badge-green">Stock Healthy</span>') + '</div>' +
+            '<div style="font-size:12px;color:var(--muted);border-top:1px solid #f2e6e1;padding-top:10px">' +
+              (d ? '<div><strong>Active Job:</strong> ' + esc(d.client) + ' (' + esc(d.area) + ')</div><div><strong>Assigned Bed:</strong> ' + esc(d.bedId) + '</div><div><strong>Service:</strong> ' + esc(d.service) + '</div>' : 'No active dispatch assigned.') +
+            '</div>' +
+            '<div class="btn-group" style="justify-content:space-between;margin-top:auto">' +
+              (d ? '<select class="btn btn-sm" style="background:var(--surface)" data-action="team-status" data-id="' + esc(d.id) + '">' + ['Scheduled', 'Dispatched', 'In Transit', 'On-Site', 'Completed'].map(function (s) { return '<option value="' + s + '"' + (d.status === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select>' : '<span></span>') +
+              '<button class="btn btn-primary btn-sm" type="button" data-action="launch-portal" data-therapist="' + esc(t) + '">Portal &#8599;</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        document.getElementById('view-teams').innerHTML = '<div class="grid grid-3">' + cards + '</div>';
+      }
+
+      /* ================= 1D. PORTABLE BEDS ================= */
+      function renderBeds() {
+        var filters = ['All', 'Ready', 'Deployed', 'In Transit', 'Cleaning', 'Rental Fallback'];
+        var pills = filters.map(function (f) {
+          var cnt = f === 'All' ? state.beds.length : state.beds.filter(function (b) { return b.status === f; }).length;
+          return '<button class="pill ' + (ui.bedFilter === f ? 'active' : '') + '" type="button" data-action="bed-filter" data-val="' + f + '">' + f + ' (' + cnt + ')</button>';
+        }).join('');
+        var list = state.beds.filter(function (b) { return (ui.bedFilter === 'All' || b.status === ui.bedFilter) && matchSearch(b); });
+        var rows = list.length ? list.map(function (b) {
+          return '<tr><td><strong>' + esc(b.id) + '</strong></td><td>' + esc(b.type) + '</td><td>' + esc(b.location) + '</td><td>' + esc(b.assigned) + '</td><td>' + badge(b.status) + '</td><td class="card-subtitle">' + esc(b.nextSession || '--') + '</td>' +
+            '<td class="text-right"><div class="cell-actions">' +
+              '<button class="btn btn-sm" type="button" data-action="bed-clean" data-id="' + esc(b.id) + '">Mark Sanitized</button>' +
+              '<button class="btn btn-sm" type="button" data-action="edit-bed" data-id="' + esc(b.id) + '">Edit</button>' +
+            '</div></td></tr>';
+        }).join('') : '<tr><td colspan="7" class="text-center text-muted">No beds match your filter.</td></tr>';
+
+        document.getElementById('view-beds').innerHTML =
+          '<div class="stack"><div class="card card-tight" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div class="btn-group">' + pills + '</div><div class="btn-group">' +
+            '<button class="btn" type="button" data-action="open-lalamove">Dispatch Lalamove</button>' +
+            '<button class="btn btn-danger" type="button" data-action="req-rental">Request Emergency Rental Bed</button>' +
+            '<button class="btn btn-primary" type="button" data-action="new-bed">+ Register Bed</button>' +
+          '</div></div>' +
+          '<div class="table-wrap"><table class="tbl-wide"><thead><tr><th>Bed ID</th><th>Type</th><th>Current Location</th><th>Assigned To</th><th>Status</th><th>Next Session</th><th class="text-right">Actions</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>';
+      }
+
+      /* ================= 1E. BOOKINGS ================= */
+      function renderBookings() {
+        var filters = ['All', 'Today', 'Upcoming', 'Pending T&C', 'Completed'];
+        var pills = filters.map(function (f) {
+          var cnt = state.bookings.filter(function (b) {
+            if (f === 'All') return true;
+            if (f === 'Today') return b.date === DEMO_TODAY;
+            if (f === 'Upcoming') return b.date > DEMO_TODAY && b.status !== 'Completed';
+            if (f === 'Pending T&C') return !b.pdpaSigned;
+            return b.status === 'Completed';
+          }).length;
+          return '<button class="pill ' + (ui.bookingFilter === f ? 'active' : '') + '" type="button" data-action="booking-filter" data-val="' + f + '">' + f + ' (' + cnt + ')</button>';
+        }).join('');
+
+        var list = state.bookings.filter(function (b) {
+          if (ui.bookingFilter === 'Today' && b.date !== DEMO_TODAY) return false;
+          if (ui.bookingFilter === 'Upcoming' && !(b.date > DEMO_TODAY && b.status !== 'Completed')) return false;
+          if (ui.bookingFilter === 'Pending T&C' && b.pdpaSigned) return false;
+          if (ui.bookingFilter === 'Completed' && b.status !== 'Completed') return false;
+          return matchSearch(b);
+        }).slice().sort(function (a, b) { return a.date.localeCompare(b.date); });
+
+        var rows = list.length ? list.map(function (b) {
+          return '<tr><td><strong>' + esc(b.id) + '</strong></td>' +
+            '<td><strong>' + esc(b.client) + '</strong><div class="card-subtitle">' + esc(b.area) + '</div></td><td>' + esc(b.service) + '</td>' +
+            '<td><strong>' + fmtDateShort(b.date) + '</strong><div class="card-subtitle">' + esc(b.time) + '</div></td>' +
+            '<td>' + esc(b.therapist) + '</td><td><strong>' + esc(b.bedId) + '</strong></td>' +
+            '<td><span class="badge badge-btn ' + (b.pdpaSigned ? 'badge-green' : 'badge-amber') + '" data-action="toggle-pdpa" data-id="' + esc(b.id) + '">' + (b.pdpaSigned ? 'Signed' : 'Pending') + '</span></td>' +
+            '<td>' + badge(b.status) + '</td>' +
+            '<td class="text-right"><div class="cell-actions"><button class="btn btn-sm" type="button" data-action="edit-booking" data-id="' + esc(b.id) + '">Edit</button><button class="btn btn-danger btn-sm" type="button" data-action="del-booking" data-id="' + esc(b.id) + '">Delete</button></div></td></tr>';
+        }).join('') : '<tr><td colspan="9" class="text-center text-muted">No bookings found.</td></tr>';
+
+        document.getElementById('view-bookings').innerHTML =
+          '<div class="stack"><div class="card card-tight" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div class="btn-group">' + pills + '</div><button class="btn btn-primary" type="button" data-action="new-booking">+ New Booking</button></div>' +
+          '<div class="table-wrap"><table class="tbl-wide"><thead><tr><th>Booking ID</th><th>Client / Zone</th><th>Service</th><th>Date / Time</th><th>Therapist</th><th>Bed ID</th><th>PDPA / T&amp;C</th><th>Status</th><th class="text-right">Actions</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>';
+      }
+
+      /* ================= 1F. STOCK TRACKING ================= */
+      function renderStock() {
+        var topBar =
+          '<div class="card card-tight" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">' +
+            '<div class="btn-group">' +
+              '<button class="pill ' + (ui.stockView === 'team' ? 'active' : '') + '" type="button" data-action="stock-view" data-val="team">Therapist Assigned Stock (By Team)</button>' +
+              '<button class="pill ' + (ui.stockView === 'hq' ? 'active' : '') + '" type="button" data-action="stock-view" data-val="hq">Paragon HQ Master Stock</button>' +
+            '</div>' +
+            '<button class="btn btn-primary" type="button" data-action="open-issue-modal">+ Issue Bundle to Therapist</button>' +
+          '</div>';
+
+        if (ui.stockView === 'team') {
+          var cards = THERAPISTS.map(function (t) {
+            var meta = THERAPIST_META[t];
+            var bag = state.therapistStock[t] || {};
+            var hasLow = state.stock.some(function (s) { return (bag[s.id] || 0) <= 1; });
+            var rows = state.stock.map(function (s) {
+              var rem = typeof bag[s.id] === 'number' ? bag[s.id] : 0;
+              return '<tr>' +
+                '<td><strong>' + esc(s.name) + '</strong></td>' +
+                '<td class="text-center"><strong class="' + (rem <= 1 ? 'text-amber' : '') + '">' + rem + '</strong></td>' +
+                '<td>' + badge(rem <= 1 ? 'Low \u2014 Collect from HQ' : 'Healthy') + '</td>' +
+                '<td class="text-right"><div class="cell-actions">' +
+                  '<button class="btn btn-sm" type="button" data-action="use-bundle" data-therapist="' + esc(t) + '" data-sku="' + esc(s.id) + '">-1 Use</button>' +
+                  '<button class="btn btn-primary btn-sm" type="button" data-action="restock-therapist" data-therapist="' + esc(t) + '" data-sku="' + esc(s.id) + '" data-qty="5">Restock from HQ (+5)</button>' +
+                '</div></td>' +
+              '</tr>';
+            }).join('');
+            return '<div class="card ' + (hasLow ? 'card-amber' : '') + '">' +
+              '<div class="card-header">' +
+                '<div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h3 class="card-title">' + esc(t) + '</h3>' + badge(hasLow ? 'Low \u2014 Collect from HQ' : 'Healthy') + '</div>' +
+                '<div class="card-subtitle">' + esc(meta.role) + ' &bull; ' + esc(meta.zone) + '</div></div>' +
+              '</div>' +
+              '<div class="table-wrap"><table class="tbl-compact"><thead><tr><th>Bundle</th><th class="text-center">Left</th><th>Status</th><th class="text-right">Action</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+            '</div>';
+          }).join('');
+          document.getElementById('view-stock').innerHTML = '<div class="stack">' + topBar + '<div class="grid grid-stock-teams">' + cards + '</div></div>';
+        } else {
+          var hqRows = state.stock.filter(matchSearch).map(function (s) {
+            return '<tr><td><strong>' + esc(s.id) + '</strong></td><td><strong>' + esc(s.name) + '</strong><div class="card-subtitle">' + esc(s.category) + '</div></td>' +
+              '<td><div class="btn-group"><button class="btn btn-sm" type="button" data-action="hq-adj" data-id="' + esc(s.id) + '" data-delta="-1">-1</button><strong style="min-width:26px;text-align:center">' + s.qty + '</strong><button class="btn btn-sm" type="button" data-action="hq-adj" data-id="' + esc(s.id) + '" data-delta="1">+1</button></div></td>' +
+              '<td class="text-center">' + s.reorder + '</td><td>' + badge(s.qty <= 0 ? 'Out of Stock' : (s.qty <= s.reorder ? 'Low Stock' : 'Healthy')) + '</td>' +
+              '<td class="text-right"><button class="btn btn-sm" type="button" data-action="hq-adj" data-id="' + esc(s.id) + '" data-delta="10">+ Restock HQ (+10)</button></td></tr>';
+          }).join('');
+          document.getElementById('view-stock').innerHTML = '<div class="stack">' + topBar + '<div class="table-wrap"><table class="tbl-med"><thead><tr><th>SKU ID</th><th>Bundle Item</th><th>HQ Quantity</th><th class="text-center">Reorder</th><th>Status</th><th class="text-right">Action</th></tr></thead><tbody>' + hqRows + '</tbody></table></div></div>';
+        }
+      }
+
+      /* ================= 2. STANDALONE THERAPIST PORTAL ================= */
+      function renderPortal() {
+        var tName = ui.portalTherapist;
+        var sel = document.getElementById('portal-therapist-select');
+        if (sel) {
+          sel.innerHTML = THERAPISTS.map(function (t) {
+            return '<option value="' + esc(t) + '"' + (t === tName ? ' selected' : '') + '>' + esc(t) + '</option>';
+          }).join('');
+        }
+
+        var bag = state.therapistStock[tName] || {};
+        var jobs = state.dispatches.filter(function (d) { return d.therapist === tName; });
+
+        var weekHtml = '';
+        for (var i = 0; i < 7; i++) {
+          var iso = addDays('2026-12-28', i);
+          var dt = parseISO(iso);
+          var dayJobs = state.bookings.filter(function (b) { return b.therapist === tName && b.date === iso; });
+          var evs = dayJobs.length ? dayJobs.map(function (b) {
+            return '<div class="cal-event ' + eventClass(b.status) + '" style="cursor:default"><div class="cal-event-title">' + esc(b.time) + ' &bull; ' + esc(b.client) + '</div><div class="cal-event-meta">' + esc(b.area) + ' &bull; ' + esc(b.bedId) + '</div></div>';
+          }).join('') : '<span class="card-subtitle">Open</span>';
+          weekHtml += '<div class="mini-day-row' + (iso === DEMO_TODAY ? ' is-today' : '') + '"><div class="mini-day-label">' + dt.toLocaleDateString('en-US', { weekday: 'short' }) + '<br>' + dt.getDate() + ' ' + dt.toLocaleDateString('en-US', { month: 'short' }) + '</div><div class="mini-day-events">' + evs + '</div></div>';
+        }
+
+        var stockHtml = state.stock.map(function (sku) {
+          var rem = typeof bag[sku.id] === 'number' ? bag[sku.id] : 0;
+          var isLow = rem <= 1;
+          return '<div class="alert-item" style="' + (isLow ? 'background:var(--amber-bg);border-color:var(--amber-border)' : 'background:#fdfaf8') + '">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>' + esc(sku.name) + '</strong>' + badge(isLow ? rem + ' left (Low)' : rem + ' bundles') + '</div>' +
+            (isLow ? '<div style="font-size:11px;color:var(--amber-text)">Low stock \u2014 collect from BMB Paragon HQ #05-07A</div><button class="btn btn-primary btn-sm" type="button" data-action="request-restock" data-therapist="' + esc(tName) + '" data-sku="' + esc(sku.id) + '">Request HQ Restock (+5)</button>' : '') +
+          '</div>';
+        }).join('');
+
+        var jobCards = jobs.length ? jobs.map(function (job) {
+          var done = job.status === 'Completed';
+          var onSite = job.status === 'On-Site';
+          var used = job.consumablesUsed || [];
+          var checks = state.stock.map(function (sku) {
+            var rem = typeof bag[sku.id] === 'number' ? bag[sku.id] : 0;
+            return '<label class="check-card ' + (rem <= 1 ? 'low' : '') + '"><input type="checkbox" class="portal-check-' + esc(job.id) + '" value="' + esc(sku.id) + '"' + (used.indexOf(sku.id) !== -1 ? ' checked' : '') + (done ? ' disabled' : '') + ' />' +
+              '<span><strong>' + esc(sku.name) + '</strong><br><span class="' + (rem <= 1 ? 'text-amber' : 'text-muted') + '">' + rem + ' bundle(s) left</span></span></label>';
+          }).join('');
+
+          return '<div class="card stack" style="gap:14px;' + (done ? 'border-color:#a7f3d0;background:#fcfefd' : '') + '">' +
+            '<div class="card-header" style="margin-bottom:0">' +
+              '<div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="badge badge-blush">' + esc(job.id) + '</span>' + badge(job.status) + '</div>' +
+              '<h3 style="margin:8px 0 2px;font-size:17px">' + esc(job.client) + ' &bull; ' + esc(job.area) + '</h3>' +
+              '<div class="card-subtitle">' + esc(job.service) + ' &bull; Bed: <strong>' + esc(job.bedId) + '</strong>' + (job.checkInTime ? ' &bull; Checked in: ' + esc(job.checkInTime) : '') + (job.checkOutTime ? ' &bull; Done: ' + esc(job.checkOutTime) : '') + '</div></div>' +
+              ((!onSite && !done) ? '<button class="btn btn-primary" type="button" data-action="portal-checkin" data-id="' + esc(job.id) + '">Check In / Start Session</button>' : '') +
+            '</div>' +
+            '<div class="field"><label>Session Notes</label><textarea id="portal-notes-' + esc(job.id) + '" rows="2" placeholder="Record client comfort, postnatal observations..."' + (done ? ' disabled' : '') + '>' + esc(job.sessionNotes || '') + '</textarea></div>' +
+            '<div><div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px">Consumables Used (Deducts from your own bundles)</div><div class="check-grid">' + checks + '</div></div>' +
+            '<div class="form-grid" style="align-items:end">' +
+              '<div class="field"><label>Bed Handover Status</label><select id="portal-handover-' + esc(job.id) + '"' + (done ? ' disabled' : '') + '>' +
+                ['Returned to HQ', 'Passed to Next Therapist', 'Left at Client', 'Needs Cleaning'].map(function (opt) { return '<option value="' + opt + '"' + (job.bedHandover === opt ? ' selected' : '') + '>' + opt + '</option>'; }).join('') +
+              '</select></div>' +
+              (done ? '<div class="badge badge-green" style="justify-content:center;padding:10px;font-size:13px">&#10003; Completed &amp; Synced</div>' : '<button class="btn btn-green" type="button" style="padding:10px" data-action="portal-complete" data-id="' + esc(job.id) + '">Complete &amp; Mark Done</button>') +
+            '</div>' +
+          '</div>';
+        }).join('') : '<div class="card text-muted" style="text-align:center">No sessions assigned to ' + esc(tName) + ' today.</div>';
+
+        document.getElementById('portal-main').innerHTML =
+          '<div class="portal-grid">' +
+            '<div class="stack">' +
+              '<div class="card"><div class="card-header"><div><h2 class="card-title">My Upcoming Schedule</h2><p class="card-subtitle">Dec 28 \u2013 Jan 3 &bull; ' + esc(tName) + '</p></div></div><div class="mini-week-list">' + weekHtml + '</div></div>' +
+              '<div class="card"><div class="card-header"><div><h2 class="card-title">My Assigned Stock Bundles</h2><p class="card-subtitle">Paragon #05-07A HQ issued</p></div></div><div class="stack" style="gap:8px">' + stockHtml + '</div></div>' +
+            '</div>' +
+            '<div class="stack"><div class="card-header" style="margin-bottom:0"><h2 class="card-title" style="font-size:18px">Today\'s Assigned Sessions</h2><span class="badge badge-blush">' + jobs.length + ' Session(s)</span></div>' + jobCards + '</div>' +
+          '</div>';
+      }
+
+      function renderAll() {
+        updateCounts();
+        if (ui.currentShell === 'therapist-portal') {
+          renderPortal();
+        } else {
+          renderDashboard();
+          renderCalendar();
+          renderTeams();
+          renderBeds();
+          renderBookings();
+          renderStock();
+        }
+      }
+
+      function restockTherapist(therapist, skuId, qty) {
+        var sku = state.stock.find(function (s) { return s.id === skuId; });
+        if (!sku) return;
+        if (sku.qty < qty) { toast('Paragon HQ only has ' + sku.qty + ' bundle(s) left.', 'danger'); return; }
+        sku.qty -= qty;
+        if (!state.therapistStock[therapist]) state.therapistStock[therapist] = {};
+        state.therapistStock[therapist][skuId] = (state.therapistStock[therapist][skuId] || 0) + qty;
+        addLog(therapist + ' restocked +' + qty + ' ' + sku.name + ' from Paragon HQ', 'green');
+        saveState(); renderAll(); toast('Transferred +' + qty + ' ' + sku.name + ' to ' + therapist + '.');
+      }
+
+      /* ================= MODALS ================= */
+      function openBookingModal(editId, prefillDate, prefillTherapist) {
+        var item = editId ? state.bookings.find(function (b) { return b.id === editId; }) : null;
+        var defDate = item ? item.date : (prefillDate || DEMO_TODAY);
+        var defTherapist = item ? item.therapist : (prefillTherapist || THERAPISTS[0]);
+        var html = '<form id="form-booking" data-edit="' + esc(editId || '') + '" class="stack" style="gap:12px">' +
+          '<div class="form-grid">' +
+            '<div class="field"><label>Client Name</label><input name="client" required value="' + esc(item ? item.client : '') + '" placeholder="e.g. Rachel Tan" /></div>' +
+            '<div class="field"><label>Zone</label><select name="area">' + AREAS.map(function (a) { return '<option value="' + a + '"' + (item && item.area === a ? ' selected' : '') + '>' + a + '</option>'; }).join('') + '</select></div>' +
+            '<div class="field"><label>Service</label><select name="service">' + SERVICES.map(function (s) { return '<option value="' + s + '"' + (item && item.service === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div>' +
+            '<div class="field"><label>Date</label><input name="date" type="date" required value="' + esc(defDate) + '" /></div>' +
+            '<div class="field"><label>Time</label><input name="time" required value="' + esc(item ? item.time : '10:30 AM') + '" /></div>' +
+            '<div class="field"><label>Assigned Therapist</label><select name="therapist">' + THERAPISTS.map(function (t) { return '<option value="' + t + '"' + (defTherapist === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></div>' +
+            '<div class="field"><label>Bed ID</label><select name="bedId">' + state.beds.map(function (b) { return '<option value="' + esc(b.id) + '"' + (item && item.bedId === b.id ? ' selected' : '') + '>' + esc(b.id) + '</option>'; }).join('') + '</select></div>' +
+            '<div class="field"><label>Dispatch Status</label><select name="status">' + ['Scheduled', 'Dispatched', 'In Transit', 'On-Site', 'Completed', 'Rental Fallback'].map(function (s) { return '<option value="' + s + '"' + (item && item.status === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div>' +
+          '</div>' +
+          '<label style="display:flex;align-items:center;gap:8px;font-size:12px"><input type="checkbox" name="pdpaSigned"' + (item && item.pdpaSigned ? ' checked' : '') + ' /> PDPA &amp; T&amp;C Signed</label>' +
+          '<div class="btn-group" style="justify-content:flex-end"><button type="button" class="btn" data-action="close-modal">Cancel</button><button type="submit" class="btn btn-primary">' + (item ? 'Save Changes' : 'Create Booking') + '</button></div></form>';
+        openModal(item ? 'Edit Booking ' + item.id : 'New Outdoor Booking', html);
+      }
+
+      function openBedModal(editId) {
+        var item = editId ? state.beds.find(function (b) { return b.id === editId; }) : null;
+        var html = '<form id="form-bed" data-edit="' + esc(editId || '') + '" class="stack" style="gap:12px">' +
+          '<div class="form-grid">' +
+            '<div class="field"><label>Bed ID</label><input name="id" required value="' + esc(item ? item.id : 'BMB-' + Math.floor(20 + Math.random() * 75)) + '"' + (item ? ' readonly' : '') + ' /></div>' +
+            '<div class="field"><label>Type</label><input name="type" required value="' + esc(item ? item.type : 'Prenatal Foldable Bed') + '" /></div>' +
+            '<div class="field form-full"><label>Current Location</label><input name="location" required value="' + esc(item ? item.location : 'Paragon HQ #05-07A') + '" /></div>' +
+            '<div class="field"><label>Assigned To</label><input name="assigned" value="' + esc(item ? item.assigned : '--') + '" /></div>' +
+            '<div class="field"><label>Status</label><select name="status">' + ['Ready', 'Deployed', 'In Transit', 'Cleaning', 'Rental Fallback'].map(function (s) { return '<option value="' + s + '"' + (item && item.status === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div>' +
+            '<div class="field form-full"><label>Next Scheduled Session</label><input name="nextSession" value="' + esc(item ? (item.nextSession || '--') : '--') + '" /></div>' +
+          '</div>' +
+          '<div class="btn-group" style="justify-content:flex-end"><button type="button" class="btn" data-action="close-modal">Cancel</button><button type="submit" class="btn btn-primary">' + (item ? 'Update Bed' : 'Register Bed') + '</button></div></form>';
+        openModal(item ? 'Edit Bed ' + item.id : 'Register Bed', html);
+      }
+
+      function openIssueModal() {
+        var html = '<form id="form-issue" class="stack" style="gap:12px">' +
+          '<div class="field"><label>Therapist</label><select name="therapist">' + THERAPISTS.map(function (t) { return '<option value="' + t + '">' + t + '</option>'; }).join('') + '</select></div>' +
+          '<div class="field"><label>Bundle Item (Paragon HQ)</label><select name="skuId">' + state.stock.map(function (s) { return '<option value="' + esc(s.id) + '">' + esc(s.name) + ' (' + s.qty + ' at HQ)</option>'; }).join('') + '</select></div>' +
+          '<div class="field"><label>Quantity</label><input name="qty" type="number" min="1" max="50" value="5" required /></div>' +
+          '<div class="btn-group" style="justify-content:flex-end"><button type="button" class="btn" data-action="close-modal">Cancel</button><button type="submit" class="btn btn-primary">Issue from HQ</button></div></form>';
+        openModal('Issue Bundle to Therapist', html);
+      }
+
+      function openLalamoveModal() {
+        var html = '<form id="form-lalamove" class="stack" style="gap:12px">' +
+          '<div class="field"><label>Select Bed</label><select name="bedId">' + state.beds.map(function (b) { return '<option value="' + esc(b.id) + '">' + esc(b.id) + ' (' + esc(b.status) + ')</option>'; }).join('') + '</select></div>' +
+          '<div class="field"><label>Destination Zone</label><select name="area">' + AREAS.map(function (a) { return '<option value="' + a + '">' + a + '</option>'; }).join('') + '</select></div>' +
+          '<div class="btn-group" style="justify-content:flex-end"><button type="button" class="btn" data-action="close-modal">Cancel</button><button type="submit" class="btn btn-primary">Confirm Dispatch</button></div></form>';
+        openModal('Dispatch Lalamove', html);
+      }
+
+      /* ================= EVENTS ================= */
+      document.addEventListener('click', function (e) {
+        var navBtn = e.target.closest ? e.target.closest('#admin-nav .nav-tab') : null;
+        if (navBtn) { switchAdminTab(navBtn.getAttribute('data-tab')); return; }
+
+        var el = e.target.closest ? e.target.closest('[data-action]') : null;
+        if (!el) return;
+        var act = el.getAttribute('data-action');
+        var id = el.getAttribute('data-id');
+
+        if (act === 'close-modal') closeModal();
+        else if (act === 'open-portal') switchShell('therapist-portal');
+        else if (act === 'back-admin') switchShell('admin');
+        else if (act === 'goto-tab') switchAdminTab(el.getAttribute('data-tab'));
+        else if (act === 'goto-stock-team') { ui.stockView = 'team'; switchAdminTab('stock'); renderStock(); }
+        else if (act === 'launch-portal') {
+          ui.portalTherapist = el.getAttribute('data-therapist') || 'Jasmine Ng';
+          switchShell('therapist-portal');
+        }
+        else if (act === 'cal-mode') { ui.calMode = el.getAttribute('data-val'); renderCalendar(); }
+        else if (act === 'cal-range') { ui.calRange = el.getAttribute('data-val'); renderCalendar(); }
+        else if (act === 'cal-today') { ui.calYear = 2026; ui.calMonth = 11; ui.weekStart = '2026-12-28'; renderCalendar(); }
+        else if (act === 'cal-prev') {
+          if (ui.calRange === 'month') { ui.calMonth -= 1; if (ui.calMonth < 0) { ui.calMonth = 11; ui.calYear -= 1; } }
+          else ui.weekStart = addDays(ui.weekStart, -7);
+          renderCalendar();
+        }
+        else if (act === 'cal-next') {
+          if (ui.calRange === 'month') { ui.calMonth += 1; if (ui.calMonth > 11) { ui.calMonth = 0; ui.calYear += 1; } }
+          else ui.weekStart = addDays(ui.weekStart, 7);
+          renderCalendar();
+        }
+        else if (act === 'week-prev') { ui.weekStart = addDays(ui.weekStart, -7); renderCalendar(); }
+        else if (act === 'week-next') { ui.weekStart = addDays(ui.weekStart, 7); renderCalendar(); }
+        else if (act === 'new-booking') openBookingModal();
+        else if (act === 'new-booking-date') openBookingModal(null, el.getAttribute('data-date'), null);
+        else if (act === 'new-booking-slot') openBookingModal(null, el.getAttribute('data-date'), el.getAttribute('data-therapist'));
+        else if (act === 'edit-booking') { e.stopPropagation(); openBookingModal(id); }
+        else if (act === 'del-booking') {
+          state.bookings = state.bookings.filter(function (b) { return b.id !== id; });
+          addLog('Deleted booking ' + id, 'rose');
+          saveState(); renderAll(); toast('Booking ' + id + ' deleted.', 'danger');
+        }
+        else if (act === 'toggle-pdpa') {
+          var bk = state.bookings.find(function (b) { return b.id === id; });
+          if (bk) { bk.pdpaSigned = !bk.pdpaSigned; addLog('PDPA/T&C for ' + id + ' marked ' + (bk.pdpaSigned ? 'Signed' : 'Pending'), bk.pdpaSigned ? 'green' : 'amber'); saveState(); renderAll(); toast('PDPA/T&C updated for ' + id + '.', 'info'); }
+        }
+        else if (act === 'bed-filter') { ui.bedFilter = el.getAttribute('data-val'); renderBeds(); }
+        else if (act === 'booking-filter') { ui.bookingFilter = el.getAttribute('data-val'); renderBookings(); }
+        else if (act === 'stock-view') { ui.stockView = el.getAttribute('data-val'); renderStock(); }
+        else if (act === 'new-bed') openBedModal();
+        else if (act === 'edit-bed') openBedModal(id);
+        else if (act === 'bed-clean') {
+          var bd = state.beds.find(function (b) { return b.id === id; });
+          if (bd) { bd.status = 'Ready'; bd.location = 'Paragon HQ #05-07A'; bd.assigned = '--'; addLog('Bed ' + id + ' returned & sanitized at Paragon HQ', 'green'); saveState(); renderAll(); toast('Bed ' + id + ' marked Ready.'); }
+        }
+        else if (act === 'req-rental') {
+          var rid = 'BMB-RENT-0' + (state.beds.filter(function (b) { return b.status === 'Rental Fallback'; }).length + 1);
+          state.beds.push({ id: rid, type: 'Rental Fallback Bed', location: 'Pending Delivery (Paragon HQ)', assigned: 'Standby', status: 'Rental Fallback', nextSession: 'Emergency standby' });
+          addLog('Triggered Emergency Rental Fallback ' + rid, 'rose');
+          saveState(); renderAll(); toast('Emergency Rental ' + rid + ' added!', 'info');
+        }
+        else if (act === 'open-issue-modal') openIssueModal();
+        else if (act === 'open-lalamove') openLalamoveModal();
+        else if (act === 'hq-adj') {
+          var sku = state.stock.find(function (s) { return s.id === id; });
+          if (sku) { sku.qty = Math.max(0, sku.qty + (parseInt(el.getAttribute('data-delta'), 10) || 0)); saveState(); renderAll(); toast(sku.name + ' HQ qty: ' + sku.qty, 'info'); }
+        }
+        else if (act === 'restock-therapist') restockTherapist(el.getAttribute('data-therapist'), el.getAttribute('data-sku'), parseInt(el.getAttribute('data-qty'), 10) || 5);
+        else if (act === 'use-bundle') {
+          var th = el.getAttribute('data-therapist');
+          var sk = el.getAttribute('data-sku');
+          var cur = (state.therapistStock[th] && state.therapistStock[th][sk]) || 0;
+          if (cur <= 0) { toast(th + ' has 0 bundles left.', 'danger'); return; }
+          state.therapistStock[th][sk] = cur - 1;
+          addLog(th + ' used 1 bundle (' + (cur - 1) + ' left)', 'amber');
+          saveState(); renderAll(); toast('Deducted 1 bundle from ' + th + '.', 'info');
+        }
+        else if (act === 'request-restock') {
+          addLog('Restock request: ' + el.getAttribute('data-therapist') + ' requested +5 from Paragon HQ (#05-07A)', 'amber');
+          saveState(); renderAll(); toast('Restock request sent to Paragon HQ (#05-07A)!', 'info');
+        }
+        else if (act === 'portal-checkin') {
+          var job = state.dispatches.find(function (d) { return d.id === id; });
+          if (job) {
+            job.status = 'On-Site'; job.checkInTime = nowStr();
+            var bkg = state.bookings.find(function (b) { return b.id === job.bookingId; });
+            if (bkg) bkg.status = 'On-Site';
+            addLog(job.therapist + ' checked in at ' + job.client + ' (' + job.area + ')', 'green');
+            saveState(); renderAll(); toast(job.therapist + ' checked in!');
+          }
+        }
+        else if (act === 'portal-complete') {
+          var doneJob = state.dispatches.find(function (d) { return d.id === id; });
+          if (doneJob) {
+            var checked = Array.prototype.slice.call(document.querySelectorAll('.portal-check-' + id + ':checked')).map(function (c) { return c.value; });
+            var handover = (document.getElementById('portal-handover-' + id) || {}).value || 'Returned to HQ';
+            doneJob.status = 'Completed';
+            doneJob.checkOutTime = nowStr();
+            doneJob.sessionNotes = (document.getElementById('portal-notes-' + id) || {}).value || '';
+            doneJob.bedHandover = handover;
+            doneJob.consumablesUsed = checked;
+            var bLink = state.bookings.find(function (b) { return b.id === doneJob.bookingId; });
+            if (bLink) bLink.status = 'Completed';
+            var bedRef = state.beds.find(function (b) { return b.id === doneJob.bedId; });
+            if (bedRef) {
+              if (handover === 'Returned to HQ') { bedRef.status = 'Ready'; bedRef.location = 'Paragon HQ #05-07A'; }
+              else if (handover === 'Needs Cleaning') { bedRef.status = 'Cleaning'; bedRef.location = 'Paragon HQ (Cleaning Room)'; }
+              else if (handover === 'Passed to Next Therapist') { bedRef.status = 'In Transit'; }
+              else { bedRef.status = 'Deployed'; }
+            }
+            if (!state.therapistStock[doneJob.therapist]) state.therapistStock[doneJob.therapist] = {};
+            checked.forEach(function (skuId) {
+              if (state.therapistStock[doneJob.therapist][skuId] > 0) state.therapistStock[doneJob.therapist][skuId] -= 1;
+            });
+            addLog(doneJob.therapist + ' completed ' + doneJob.client + ' \u2022 Handover: ' + handover, 'green');
+            saveState(); renderAll(); toast('Session completed & synced to Admin!');
+          }
+        }
+      });
+
+      document.addEventListener('change', function (e) {
+        if (e.target.id === 'portal-therapist-select') { ui.portalTherapist = e.target.value; renderPortal(); }
+        else if (e.target.id === 'cal-therapist-select') { ui.calTherapistFilter = e.target.value; renderCalendar(); }
+        else if (e.target.getAttribute('data-action') === 'team-status') {
+          var id = e.target.getAttribute('data-id');
+          var d = state.dispatches.find(function (x) { return x.id === id; });
+          if (d) {
+            d.status = e.target.value;
+            var b = state.bookings.find(function (bk) { return bk.id === d.bookingId; });
+            if (b) b.status = e.target.value;
+            addLog('Updated ' + id + ' status to ' + e.target.value, 'blue');
+            saveState(); renderAll(); toast('Updated ' + id + '.');
+          }
+        }
+      });
+
+      document.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var form = e.target;
+        var fd = new FormData(form);
+        var editId = form.getAttribute('data-edit');
+
+        if (form.id === 'form-booking') {
+          var bkObj = {
+            id: editId || ('BKB-' + Math.floor(3315 + Math.random() * 680)),
+            date: String(fd.get('date')), time: String(fd.get('time')).trim(),
+            client: String(fd.get('client')).trim(), area: fd.get('area'),
+            service: fd.get('service'), therapist: fd.get('therapist'),
+            bedId: fd.get('bedId'), pdpaSigned: fd.get('pdpaSigned') === 'on',
+            status: fd.get('status')
+          };
+          if (editId) {
+            var bi = state.bookings.findIndex(function (x) { return x.id === editId; });
+            if (bi > -1) state.bookings[bi] = bkObj;
+            var ld = state.dispatches.find(function (d) { return d.bookingId === editId; });
+            if (ld) { ld.therapist = bkObj.therapist; ld.client = bkObj.client; ld.area = bkObj.area; ld.service = bkObj.service; ld.bedId = bkObj.bedId; ld.status = bkObj.status; }
+            addLog('Updated booking ' + bkObj.id, 'info');
+          } else {
+            state.bookings.unshift(bkObj);
+            state.dispatches.unshift({
+              id: 'TD-' + Math.floor(410 + Math.random() * 580),
+              bookingId: bkObj.id, therapist: bkObj.therapist, client: bkObj.client, area: bkObj.area,
+              service: bkObj.service, bedId: bkObj.bedId, lalamoveRef: '', status: bkObj.status,
+              checkInTime: '', checkOutTime: '', sessionNotes: '', consumablesUsed: [], bedHandover: 'Returned to HQ'
+            });
+            addLog('New booking ' + bkObj.id + ' for ' + bkObj.client, 'green');
+          }
+          saveState(); closeModal(); renderAll(); toast('Booking saved!');
+        }
+        else if (form.id === 'form-bed') {
+          var bedObj = {
+            id: (editId || String(fd.get('id'))).trim(),
+            type: String(fd.get('type')).trim(), location: String(fd.get('location')).trim(),
+            assigned: String(fd.get('assigned')).trim() || '--', status: fd.get('status'),
+            nextSession: String(fd.get('nextSession')).trim() || '--'
+          };
+          if (editId) { var di = state.beds.findIndex(function (x) { return x.id === editId; }); if (di > -1) state.beds[di] = bedObj; }
+          else state.beds.push(bedObj);
+          saveState(); closeModal(); renderAll(); toast('Bed saved!');
+        }
+        else if (form.id === 'form-issue') { restockTherapist(fd.get('therapist'), fd.get('skuId'), Math.max(1, parseInt(fd.get('qty'), 10) || 5)); closeModal(); }
+        else if (form.id === 'form-lalamove') {
+          var bId = fd.get('bedId');
+          var area = fd.get('area');
+          var ref = 'LL-' + Math.floor(1000 + Math.random() * 8999);
+          var bedItem = state.beds.find(function (b) { return b.id === bId; });
+          if (bedItem) { bedItem.status = 'In Transit'; bedItem.location = 'In Transit \u2022 Lalamove #' + ref + ' (' + area + ')'; }
+          addLog('Lalamove #' + ref + ' dispatched for ' + bId + ' \u2192 ' + area, 'blue');
+          saveState(); closeModal(); renderAll(); toast('Lalamove #' + ref + ' dispatched!');
+        }
+      });
+
+      var searchEl = document.getElementById('global-search');
+      if (searchEl) searchEl.addEventListener('input', function (e) { ui.search = e.target.value; renderAll(); });
+
+      var resetEl = document.getElementById('reset-btn');
+      if (resetEl) resetEl.addEventListener('click', function () { state = createSeedData(); saveState(); renderAll(); toast('Demo data reset to default.', 'info'); });
+
+      var modalCloseEl = document.getElementById('modal-close-btn');
+      if (modalCloseEl) modalCloseEl.addEventListener('click', closeModal);
+
+      var modalOverlayEl = document.getElementById('modal-overlay');
+      if (modalOverlayEl) modalOverlayEl.addEventListener('click', function (e) { if (e.target.id === 'modal-overlay') closeModal(); });
+
+      try {
+        window.addEventListener('hashchange', function () {
+          try { syncRoute(); } catch (err) {}
+        });
+      } catch (e) {}
+
+      // Initialize immediately
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
